@@ -6,6 +6,8 @@ import com.artur114.armoredarms.core.api.EnumHandSideAA;
 import com.artur114.armoredarms.core.api.IPriority;
 import com.artur114.armoredarms.core.api.Priority;
 import com.artur114.armoredarms.core.api.modelrender.IArmModelRenderer;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.player.AbstractClientPlayer;
 
 public class ArmModelManagerEMF extends ArmModelManagerPlayer {
     @Override
@@ -14,6 +16,11 @@ public class ArmModelManagerEMF extends ArmModelManagerPlayer {
         try (EMFHandContext ignored = EMFHandContext.open()) {
             super.render(layer, renderer, side);
         }
+    }
+
+    @Override
+    protected void afterArmRender(PlayerModel<AbstractClientPlayer> model) {
+        EMFArmPose.refreshBones(this.layer.engine().mainBones(), model);
     }
 
     @Override

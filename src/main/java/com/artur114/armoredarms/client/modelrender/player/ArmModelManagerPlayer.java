@@ -50,6 +50,8 @@ public class ArmModelManagerPlayer implements IArmModelManager<ArmModelManagerPl
 
         renderer.renderArm(this, side);
 
+        this.afterArmRender(this.model);
+
         this.renderPlayer = null;
         this.rawContext = null;
         this.chestPlate = null;
@@ -105,6 +107,8 @@ public class ArmModelManagerPlayer implements IArmModelManager<ArmModelManagerPl
             case LEFT -> this.model.leftSleeve;
         };
     }
+
+    protected void afterArmRender(PlayerModel<AbstractClientPlayer> model) {}
 
     public void prepareModel(PlayerModel<AbstractClientPlayer> model) {
         if (this.mc.player == null) return;
