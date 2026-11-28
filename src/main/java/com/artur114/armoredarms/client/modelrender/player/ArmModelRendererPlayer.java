@@ -6,6 +6,7 @@ import com.artur114.armoredarms.client.util.MultiModelRenderContext;
 import com.artur114.armoredarms.core.api.EnumHandSideAA;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.world.entity.player.PlayerModelPart;
 
 public class ArmModelRendererPlayer implements IArmModelRendererBase<ArmModelManagerPlayer> {
     protected final Minecraft mc = Minecraft.getInstance();
@@ -20,6 +21,8 @@ public class ArmModelRendererPlayer implements IArmModelRendererBase<ArmModelMan
         if (this.mc.player == null) return;
         ModelPart armWear = context.armWear(side);
         ModelPart arm = context.arm(side);
+        PlayerModelPart sleeve = side == EnumHandSideAA.RIGHT ? PlayerModelPart.RIGHT_SLEEVE : PlayerModelPart.LEFT_SLEEVE;
+        boolean renderWear = context.shouldRenderWear && this.mc.player.isModelPartShown(sleeve);
 
         int i = 0;
 
@@ -34,7 +37,7 @@ public class ArmModelRendererPlayer implements IArmModelRendererBase<ArmModelMan
 
             i++;
 
-            if (modelPart == armWear && !context.shouldRenderWear) {
+            if (modelPart == armWear && !renderWear) {
                 continue;
             }
 
