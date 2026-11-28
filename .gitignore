@@ -19,7 +19,9 @@ build
 
 # other
 eclipse
+.serena
 run
+devtest/
 
 # Files from Forge MDK
 forge*changelog.txt

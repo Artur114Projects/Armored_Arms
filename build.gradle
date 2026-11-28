@@ -27,6 +27,39 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 minecraft {
     mappings channel: mapping_channel, version: mapping_version
     copyIdeResources = true
+    runs {
+        configureEach {
+            workingDirectory this.project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+
+            mods {
+                "${mod_id}" {
+                    source this.sourceSets.main
+                }
+            }
+        }
+
+        client {
+            property 'forge.enabledGameTestNamespaces', mod_id
+            args '-mixin.config=mixins.armoredarms.json'
+        }
+
+        server {
+            property 'forge.enabledGameTestNamespaces', mod_id
+            args '--nogui'
+        }
+
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', mod_id
+        }
+
+        data {
+            workingDirectory this.project.file('run-data')
+
+            args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+        }
+    }
 }
 
 coreBuildConf {
@@ -50,20 +83,23 @@ coreBuildConf {
 
 dependencies {
     implementation fg.deobf("curse.maven:minecraft-comes-alive-reborn-535291:8900572")
-    implementation fg.deobf("curse.maven:better-combat-by-daedelus-639842:7287334")
     implementation fg.deobf("curse.maven:cosmetic-armor-reworked-237307:4600191")
-    implementation fg.deobf("curse.maven:satsu-iron-man-addon-1189482:8858946")
-    implementation fg.deobf("curse.maven:threetag-palladium-963363:8716074")
     implementation fg.deobf("curse.maven:mm-modern-mayhem-1328893:7703251")
     implementation fg.deobf("curse.maven:vics-point-blank-961053:7664533")
-    implementation fg.deobf("curse.maven:fracture-point-1207137:8673148")
-    implementation fg.deobf("curse.maven:scorched-guns-802940:7232063")
-    implementation fg.deobf("curse.maven:aether-255308:6134920")
-    implementation fg.deobf("curse.maven:punchy-1374153:8029969")
     implementation fg.deobf("curse.maven:curios-309927:6418456")
 
-    implementation fg.deobf("curse.maven:entity-model-features-844662:8063556")
-    implementation fg.deobf("curse.maven:entity-texture-features-fabric-568563:7818911")
+    compileOnly fg.deobf("curse.maven:punchy-1374153:8029969")
+
+    compileOnly fg.deobf("curse.maven:threetag-palladium-963363:8716074")
+    compileOnly fg.deobf("curse.maven:fracture-point-1207137:8673148")
+    compileOnly fg.deobf("curse.maven:aether-255308:6134920")
+
+    compileOnly fg.deobf("curse.maven:better-combat-by-daedelus-639842:7287334")
+    compileOnly fg.deobf("curse.maven:satsu-iron-man-addon-1189482:8858946")
+    compileOnly fg.deobf("curse.maven:scorched-guns-802940:7232063")
+
+    compileOnly fg.deobf("curse.maven:entity-model-features-844662:8063556")
+    compileOnly fg.deobf("curse.maven:entity-texture-features-fabric-568563:7818911")
 
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
@@ -75,7 +111,35 @@ dependencies {
     }
 }
 
+def coreClassesDir = sourceSets.main.output.classesDirs.singleFile
+tasks.named('compileJava') {
+    doLast {
+        def coreJars = configurations.runtimeClasspath.files.findAll {
+            it.name.endsWith('.jar') && it.name.startsWith('core-') &&
+                    it.absolutePath.contains('Artur114Projects.Armored_Arms')
+        }
+        if (!coreJars) {
+            logger.warn('core artifact not on runtimeClasspath - dev will fail on armoredarms.core')
+        } else {
+            copy {
+                from coreJars.collect { zipTree(it) }
+                include 'com/artur114/armoredarms/core/**'
+                into coreClassesDir
+                duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+            }
+            logger.lifecycle("core classes -> ${coreClassesDir.name}: ${coreJars*.name.join(', ')}")
+        }
+    }
+}
+
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    manifest {
+        attributes 'MixinConfigs': 'mixins.armoredarms.json'
+    }
+}
+
 mixin {
     add sourceSets.main, 'mixins.armoredarms.refmap.json'
-    config 'mixins.armoredarms.json'
 }
