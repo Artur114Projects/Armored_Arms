@@ -19,7 +19,7 @@ build
 
 # other
 eclipse
-.serena
+.scratch/
 run
 devtest/
 

@@ -12,8 +12,7 @@ import net.minecraft.client.player.AbstractClientPlayer;
 
 public class ArmModelManagerAnimEMF extends ArmModelManagerPlayerAnim {
     @Override
-    public void render(ArmRenderLayerHand layer, IArmModelRenderer<ArmModelManagerPlayer> renderer,
-            EnumHandSideAA side) {
+    public void render(ArmRenderLayerHand layer, IArmModelRenderer<ArmModelManagerPlayer> renderer, EnumHandSideAA side) {
         try (EMFHandContext ignored = EMFHandContext.open()) {
             super.render(layer, renderer, side);
         }

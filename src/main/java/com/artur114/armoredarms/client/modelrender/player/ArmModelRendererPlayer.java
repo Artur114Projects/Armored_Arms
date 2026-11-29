@@ -41,6 +41,10 @@ public class ArmModelRendererPlayer implements IArmModelRendererBase<ArmModelMan
                 continue;
             }
 
+            if (modelPart == armWear) {
+                context.afterArmRender(context.model);
+            }
+
             this.renderDefault(part, context.bone(side), modelPart);
         }
     }

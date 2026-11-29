@@ -11,8 +11,7 @@ import net.minecraft.client.player.AbstractClientPlayer;
 
 public class ArmModelManagerEMF extends ArmModelManagerPlayer {
     @Override
-    public void render(ArmRenderLayerHand layer, IArmModelRenderer<ArmModelManagerPlayer> renderer,
-            EnumHandSideAA side) {
+    public void render(ArmRenderLayerHand layer, IArmModelRenderer<ArmModelManagerPlayer> renderer, EnumHandSideAA side) {
         try (EMFHandContext ignored = EMFHandContext.open()) {
             super.render(layer, renderer, side);
         }
