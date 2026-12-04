@@ -1,8 +1,10 @@
 package com.artur114.armoredarms.client.integration.hbm;
 
+import com.artur114.armoredarms.api.events.InitBoneAdaptersEvent;
 import com.artur114.armoredarms.api.events.InitRenderContainersEvent;
 import com.artur114.armoredarms.client.integration.botania.modelrender.ArmModelContainerBotania;
 import com.artur114.armoredarms.client.integration.hbm.modelrender.ArmModelContainerHBM;
+import com.artur114.armoredarms.client.integration.hbm.modelrender.BoneAdapterHBM;
 import com.artur114.armoredarms.client.util.IPreInitListener;
 import com.artur114.armoredarms.core.api.Priority;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -29,6 +31,11 @@ public class EventHandlerHB implements IPreInitListener {
         e.registerContainerIfModLoaded("hbm", "item.envsuit_plate", new ArmModelContainerHBM("envsuit_arm"));
         e.registerContainerIfModLoaded("hbm", "item.bismuth_plate", new ArmModelContainerHBM("armor_bismuth_tex"));
         e.registerContainerIfModLoaded("hbm", "item.t51_plate", new ArmModelContainerHBM("t51_arm"));
+    }
+
+    @SubscribeEvent
+    public void initBoneAdaptersEvent(InitBoneAdaptersEvent e) {
+        e.registerAdapterIfModLoaded(BoneAdapterHBM.class, "hbm");
     }
 
     @Override
