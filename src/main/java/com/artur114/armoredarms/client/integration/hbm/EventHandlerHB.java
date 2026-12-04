@@ -31,6 +31,7 @@ public class EventHandlerHB implements IPreInitListener {
         e.registerContainerIfModLoaded("hbm", "item.envsuit_plate", new ArmModelContainerHBM("envsuit_arm"));
         e.registerContainerIfModLoaded("hbm", "item.bismuth_plate", new ArmModelContainerHBM("armor_bismuth_tex"));
         e.registerContainerIfModLoaded("hbm", "item.t51_plate", new ArmModelContainerHBM("t51_arm"));
+        e.registerContainerIfModLoaded("hbm", "item.ncrpa_plate", new ArmModelContainerHBM("ncrpa_arm"));
     }
 
     @SubscribeEvent
